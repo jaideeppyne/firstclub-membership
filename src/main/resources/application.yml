@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: firstclub-membership
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      indent-output: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+# ---------------------------------------------------------------------------
+# Membership pricing configuration (commitment discounts per billing cycle).
+# These are read by StandardPricingStrategy via MembershipProperties so that
+# pricing behaviour is data-driven / configurable without code changes.
+# ---------------------------------------------------------------------------
+membership:
+  pricing:
+    commitment-discounts:
+      MONTHLY: 0
+      QUARTERLY: 5    # 5% off the equivalent monthly run-rate
+      YEARLY: 15      # 15% off the equivalent monthly run-rate
+  tier-evaluation:
+    # Rolling window (in days) used when aggregating order activity for
+    # automatic tier qualification.
+    activity-window-days: 30
+
+logging:
+  level:
+    com.firstclub.membership: INFO
